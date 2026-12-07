@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gguf-quant-vram-planner"
+version = "0.1.0"
+description = "Computes parameter weights, GQA KV-cache, activation scratchpad, and layer-by-layer CPU/GPU offload splits across FP16, Q8_0, Q4_K_M, IQ4_XS, and FP8 configs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+gguf-quant-vram-planner = "gguf_quant_vram_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gguf_quant_vram_planner*"]
